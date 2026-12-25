@@ -1,191 +1,409 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Студія — Сучасні рішення</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOPE FOR UKRAINE — Допомога, що об'єднує</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0284c7;
+      --blue: #0057B7;
+      --blue-dark: #004494;
+      --yellow: #FFD700;
+      --bg-light: #F4F7FB;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --white: #FFFFFF;
+      --border: #E2E8F0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-light);
       line-height: 1.6;
     }
 
     header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 1.25rem 1.5rem;
+      padding: 16px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .logo { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.02em; }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 1.5rem;
-      font-size: 0.95rem;
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--blue);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    nav a:hover { color: var(--text); }
+    .flag-badge {
+      display: inline-block;
+      width: 22px;
+      height: 15px;
+      background: linear-gradient(to bottom, #0057B7 50%, #FFD700 50%);
+      border-radius: 3px;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-light);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--blue);
+      color: var(--white);
+    }
 
     .hero {
-      max-width: 1040px;
+      background: linear-gradient(135deg, #004494 0%, #0057B7 100%);
+      color: var(--white);
+      padding: 70px 20px 80px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 780px;
       margin: 0 auto;
-      padding: 5rem 1.5rem 4rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 215, 0, 0.2);
+      color: var(--yellow);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.25rem);
-      line-height: 1.15;
-      max-width: 18ch;
-      margin-bottom: 1.25rem;
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      font-weight: 800;
     }
 
     .hero p {
-      color: var(--muted);
-      max-width: 52ch;
-      margin-bottom: 2rem;
+      font-size: 1.15rem;
+      opacity: 0.92;
+      margin-bottom: 32px;
     }
 
-    .btn {
+    .btn-primary {
       display: inline-block;
-      background: var(--accent);
-      color: #082f49;
-      font-weight: 600;
-      padding: 0.8rem 1.4rem;
-      border-radius: 0.5rem;
+      background: var(--yellow);
+      color: #0F172A;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 8px;
       text-decoration: none;
-      border: none;
-      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
 
-    section {
+    .container {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 3rem 1.5rem;
+      padding: 0 20px;
     }
 
-    .grid {
+    section {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
     }
 
     .card {
-      background: var(--surface);
-      padding: 1.5rem;
-      border-radius: 0.75rem;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: var(--white);
+      padding: 28px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     }
 
-    .card h3 { margin-bottom: 0.5rem; font-size: 1.1rem; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--blue);
+    }
 
-    form {
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .donate-box {
+      background: var(--white);
+      border: 2px solid var(--blue);
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 10px 30px rgba(0, 87, 183, 0.08);
+    }
+
+    .alert-note {
+      background: #FEF9C3;
+      border-left: 4px solid #EAB308;
+      padding: 14px 18px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #713F12;
+      margin-bottom: 28px;
+    }
+
+    .wallet-grid {
       display: grid;
-      gap: 0.9rem;
-      max-width: 480px;
-      margin-top: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
     }
 
-    input, textarea {
-      width: 100%;
-      padding: 0.75rem 0.9rem;
-      border-radius: 0.5rem;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: var(--surface);
-      color: var(--text);
-      font: inherit;
+    .wallet-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .wallet-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btc-tag {
+      background: #F7931A;
+      color: white;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .tron-tag {
+      background: #EF0027;
+      color: white;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .wallet-address-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .wallet-code {
+      flex: 1;
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      word-break: break-all;
+      color: #0F172A;
+    }
+
+    .wallet-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .copy-btn {
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--blue-dark);
     }
 
     footer {
+      background: #0F172A;
+      color: #CBD5E1;
+      padding: 48px 20px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
       max-width: 1040px;
-      margin: 2rem auto 0;
-      padding: 2rem 1.5rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--muted);
-      font-size: 0.9rem;
+      margin: 0 auto;
+    }
+
+    .footer-contacts {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    .footer-contacts p {
+      margin-bottom: 8px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      font-size: 0.85rem;
+      color: #94A3B8;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    body.lang-uk .en { display: none !important; }
+    body.lang-en .uk { display: none !important; }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.9rem; }
+      .donate-box { padding: 22px; }
     }
   </style>
 </head>
-<body>
+<body class="lang-uk">
+
   <header>
-    <div class="logo">Студія</div>
-    <nav>
-      <a href="#services">Послуги</a>
-      <a href="#contact">Контакти</a>
-    </nav>
+    <div class="nav-container">
+      <div class="logo">
+        <span class="flag-badge"></span>
+        HOPE FOR UKRAINE
+      </div>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-uk" onclick="setLang('uk')">UA</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <h1>Сайти, які швидко завантажуються і приносять заявки</h1>
-      <p>Базовий шаблон односторінкового сайту без зайвих залежностей — готовий для адаптації під ваш проєкт.</p>
-      <a class="btn" href="#contact">Обговорити проєкт</a>
-    </section>
-
-    <section id="services">
-      <h2>Послуги</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Лендінги</h3>
-          <p>Чітка структура, адаптивна верстка та фокус на конверсію.</p>
-        </article>
-        <article class="card">
-          <h3>Вебзастосунки</h3>
-          <p>Інтуїтивні інтерфейси та прогнозована архітектура.</p>
-        </article>
-        <article class="card">
-          <h3>Оптимізація</h3>
-          <p>Прискорення завантаження, базова SEO-гігієна та доступність.</p>
-        </article>
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="badge">
+        <span class="uk">Гуманітарна ініціатива</span>
+        <span class="en">Humanitarian Initiative</span>
       </div>
-    </section>
+      <h1>
+        <span class="uk">Надія та допомога людям України</span>
+        <span class="en">Hope and Aid for the People of Ukraine</span>
+      </h1>
+      <p>
+        <span class="uk">Об'єднуємо людей з усього світу, щоб підтримати українців, які постраждали від війни. Допомога має доходити до тих, хто її найбільше потребує.</span>
+        <span class="en">Uniting people from around the world to support Ukrainians affected by the war. Aid must reach those who need it most.</span>
+      </p>
+      <a href="#donate" class="btn-primary">
+        <span class="uk">Підтримати ініціативу</span>
+        <span class="en">Support the Initiative</span>
+      </a>
+    </div>
+  </div>
 
-    <section id="contact">
-      <h2>Написати нам</h2>
-      <form id="contact-form">
-        <input type="text" name="name" placeholder="Ваше ім'я" required />
-        <input type="email" name="email" placeholder="Email" required />
-        <textarea name="message" rows="4" placeholder="Коротко про задачу" required></textarea>
-        <button class="btn" type="submit">Надіслати</button>
-        <p id="status" aria-live="polite" style="color: var(--muted); font-size: 0.9rem;"></p>
-      </form>
-    </section>
-  </main>
+  <div class="container">
 
-  <footer>
-    © <span id="year"></span> Студія. Усі права захищено.
-  </footer>
+    <section id="about">
+      <h2 class="section-title">
+        <span class="uk">Чому це важливо</span>
+        <span class="en">Why This Matters</span>
+      </h2>
+      <p class="section-subtitle">
+        <span class="uk">Війна позбавила багатьох людей дому, безпеки та стабільності. Ми спрямовуємо підтримку на практичні гуманітарні потреби — прозоро, відповідально та у співпраці з офіційною благодійною організацією.</span>
+        <span class="en">The war has deprived many people of their homes, safety, and stability. We direct support toward practical humanitarian needs — transparently, responsibly, and in cooperation with an official charity organization.</span>
+      </p>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    const form = document.getElementById('contact-form');
-    const status = document.getElementById('status');
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      status.textContent = 'Заявку зафіксовано локально — підключіть бекенд або форму для відправки.';
-      form.reset();
-    });
-  </script>
-</body>
-</html>
+      <div class="grid-3">
+        <div class="card">
+          <h3>
+            <span class="uk">Продукти та речі першої потреби</span>
+            <span class="en">Food & Essential Supplies</span>
+          </h3>
+          <p>
+            <span class="uk">Підтримка людей і сімей, яким бракує найнеобхіднішого.</span>
+            <span class="en">Supporting individuals and families lacking basic necessities.</span>
+          </p>
+        </div>
+        <div class="card">
+          <h3>
+            <span class="uk">Допомога родинам</span>
+            <span class="en">Assistance to Families</span>
+          </h3>
+          <p>
+            <span class="uk">Підтримка сімей, які постраждали від бойових дій або втратили житло.</span>
+            <span class="en">Helping families affected by hostilities or who have lost their homes.</span>
+          </p>
+        </div>
+        <div class="card">
+          <h3>
